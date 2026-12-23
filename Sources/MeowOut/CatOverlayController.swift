@@ -15,10 +15,14 @@ public final class CatOverlayController {
     private let petState = PetState()
     private var timer: Timer?
 
-    private let petWindowSize = NSSize(width: 60, height: 60)
+    /// 容纳宠物画布的透明窗口。祀·墨魉会等比放大 1.35 倍（40 → 54），
+    /// 边缘吸附时会倾斜约 25°，旋转后的外接框约 72pt，所以窗口留到 80。
+    private let petWindowSize = NSSize(width: 80, height: 80)
     private let defaultBubbleWindowSize = NSSize(width: 260, height: 115)
     private let maxBubbleWindowWidth: CGFloat = 260
-    private let bubbleGap: CGFloat = -6 // Since the cat sprite is centered vertically in petWindowSize (height 40 vs 60), there is 10pt of empty space at the top. A bubbleGap of -6 yields a 4pt visual gap.
+    /// 宠物画布高度：窗口四边留白，气泡要贴着"实际画布"的顶部而不是窗口顶部
+    private static let basePetHeight: CGFloat = 40
+    private let bubbleGap: CGFloat = 4
     private var currentBubbleWindowSize = NSSize(width: 260, height: 115)
 
     nonisolated static func bubbleFrame(
@@ -703,9 +707,10 @@ public final class CatOverlayController {
         if !isAnimatingWindowFrame {
             pw.setFrameOrigin(NSPoint(x: petState.position.x - petWindowSize.width / 2, y: petState.position.y - petWindowSize.height / 2))
         }
+        let spriteHeight = Self.basePetHeight * (appState?.selectedPet == .siMoliang ? SiMoliangView.displayScale : 1)
         let bubbleFrame = Self.bubbleFrame(
             petCenter: petState.position,
-            petSize: petWindowSize,
+            petSize: CGSize(width: spriteHeight, height: spriteHeight),
             bubbleSize: currentBubbleWindowSize,
             gap: bubbleGap
         )

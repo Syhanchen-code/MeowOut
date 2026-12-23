@@ -247,6 +247,10 @@ public struct SiMoliangCanvasView: View {
 
 /// 桌面宠与设置页预览包装视图（TimelineView 驱动 30fps 动画时钟）
 public struct SiMoliangView: View, PetSpriteView {
+    /// 等比放大倍数：这版画布四周留白较多，实际观感偏小，统一放大 1.35 倍。
+    /// 菜单栏图标直接走 SiMoliangCanvasView(height: 18)，不受此倍数影响。
+    public static let displayScale: CGFloat = 1.35
+
     public let pose: ClawdPose
     public let height: CGFloat
     public var isWalking: Bool = false
@@ -270,7 +274,7 @@ public struct SiMoliangView: View, PetSpriteView {
         TimelineView(.animation(minimumInterval: 1.0 / 30.0)) { timeline in
             SiMoliangCanvasView(
                 pose: pose,
-                height: height,
+                height: height * Self.displayScale,
                 isWalking: isWalking,
                 now: timeline.date.timeIntervalSinceReferenceDate,
                 eyeOffset: eyeOffset
