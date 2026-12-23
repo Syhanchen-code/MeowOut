@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   build:
-    name: 构建 DMG
+    name: 构建 DMG (${{ matrix.runner }})
     # 用 GitHub 官方托管的 macOS 运行器（自带完整 Xcode）。
     # 注意：不要改成上游的 xcode-27，那是作者的自定义运行器，fork 里等不到机器。
     runs-on: ${{ matrix.runner }}
@@ -70,8 +70,9 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: MeowOut-dmg
+          pattern: MeowOut-dmg-*
           path: dist
+          merge-multiple: true
 
       - name: 创建或更新 Release
         env:
