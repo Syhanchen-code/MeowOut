@@ -5,7 +5,7 @@ let package = Package(
     name: "MeowOut",
     defaultLocalization: "en",
     platforms: [
-        .macOS(.v14)
+        .macOS("15.0")
     ],
     dependencies: [
         .package(url: "https://github.com/lachlanbell/SwiftOTP", from: "3.0.0")

@@ -34,6 +34,16 @@ struct MenuPanelView: View {
             // Card 2: System Actions
             VStack(spacing: 0) {
                 MenuRowButton(
+                    title: I18n.localized("menu_screen_translate", language: appState.language),
+                    icon: "🌐",
+                    iconColor: .blue
+                ) {
+                    ScreenTranslationService.shared.beginScreenSelection()
+                }
+
+                Divider().background(Color.primary.opacity(0.05)).padding(.horizontal, 14)
+
+                MenuRowButton(
                     title: I18n.localized("menu_settings", language: appState.language),
                     icon: "⚙️",
                     iconColor: .secondary,
