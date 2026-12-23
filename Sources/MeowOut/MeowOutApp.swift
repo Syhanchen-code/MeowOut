@@ -24,6 +24,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         tryStartEngine()
         AppWindowManager.shared.configure(appState: appState)
         MenuBarController.shared.configure(appState: appState)
+        ScreenTranslateHotKey.register()
         startObservingAppState()
     }
 
