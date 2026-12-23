@@ -707,7 +707,7 @@ public final class CatOverlayController {
         if !isAnimatingWindowFrame {
             pw.setFrameOrigin(NSPoint(x: petState.position.x - petWindowSize.width / 2, y: petState.position.y - petWindowSize.height / 2))
         }
-        let spriteHeight = Self.basePetHeight * (appState?.selectedPet == .siMoliang ? SiMoliangView.displayScale : 1)
+        let spriteHeight = Self.basePetHeight * (appState?.selectedPet == .siMoliang ? SiMoliangView.overlayScale : 1)
         let bubbleFrame = Self.bubbleFrame(
             petCenter: petState.position,
             petSize: CGSize(width: spriteHeight, height: spriteHeight),

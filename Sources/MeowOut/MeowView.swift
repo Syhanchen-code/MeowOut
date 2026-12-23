@@ -27,7 +27,8 @@ public struct MeowView: View {
         Group {
             let correctedX = petState.facingRight ? petState.eyeOffset.x : -petState.eyeOffset.x
             let correctedOffset = CGPoint(x: correctedX, y: petState.eyeOffset.y)
-            appState.selectedPet.makeView(pose: petState.pose, height: 40, isWalking: petState.isWalking, eyeOffset: correctedOffset)
+            let petHeight: CGFloat = appState.selectedPet == .siMoliang ? 40 * SiMoliangView.overlayScale : 40
+            appState.selectedPet.makeView(pose: petState.pose, height: petHeight, isWalking: petState.isWalking, eyeOffset: correctedOffset)
         }
         .contentShape(Rectangle())
         .scaleEffect(x: (petState.facingRight ? 1 : -1) * (petState.isBeingDragged ? 1.1 : 1),
