@@ -75,6 +75,14 @@ fi
 echo "🚚 Copying app bundle..."
 cp -R "${SRC_APP_PATH}" "${BUILD_DIR}/"
 
+# 2.5 Ad-hoc 整包签名
+# xcodebuild 用了 CODE_SIGNING_ALLOWED=NO，产出的只是链接器级 ad-hoc 签名
+# （Info.plist 未绑定、Sealed Resources=none），这种签名下 TCC 记不住「屏幕录制」授权，
+# 会反复弹权限窗。这里重新做一次整包 ad-hoc 签名，TCC 才能把授权稳定关联到这个 App。
+echo "🔏 Ad-hoc signing..."
+codesign --force --deep --sign - "${BUILD_DIR}/${APP_NAME}.app"
+codesign --verify --deep --strict "${BUILD_DIR}/${APP_NAME}.app" && echo "✅ codesign verified"
+
 # 3. Create Applications Shortcut (For DMG)
 echo "🔗 Creating Applications folder shortcut..."
 ln -s /Applications "${BUILD_DIR}/Applications"
